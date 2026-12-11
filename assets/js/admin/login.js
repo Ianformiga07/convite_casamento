@@ -10,7 +10,7 @@
   if (new URLSearchParams(location.search).get("erro") === "sem-permissao")
     mostrar("Este usuário não tem permissão de administrador.");
 
-  const { data: { session } } = await db.auth.getSession();
+  const { data: { session } } = await db.auth.getSession().catch(() => ({ data: {} }));
   if (session) {
     const { data: admin } = await db.rpc("is_admin");
     if (admin) return location.replace("dashboard.html");
@@ -26,7 +26,10 @@
     const { error } = await db.auth.signInWithPassword({ email, password: senha });
     if (error) {
       btn.disabled = false; btn.textContent = "Entrar";
-      return mostrar(/invalid/i.test(error.message) ? "E-mail ou senha incorretos." : error.message);
+      if (/invalid/i.test(error.message)) return mostrar("E-mail ou senha incorretos.");
+      if (/fetch|network|load failed/i.test(error.message))
+        return mostrar("Não foi possível conectar ao banco de dados (Supabase). Verifique se o projeto está ativo e tente de novo.");
+      return mostrar(error.message);
     }
     const { data: admin } = await db.rpc("is_admin");
     if (!admin) {
