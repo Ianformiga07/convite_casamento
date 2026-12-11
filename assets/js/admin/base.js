@@ -245,7 +245,7 @@
     pdf(nomeArquivo, titulo, linhas, resumo = "") {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: Object.keys(linhas[0] || {}).length > 5 ? "landscape" : "portrait", unit: "pt", format: "a4" });
-      const nomes = Admin.config?.nomes_curtos || "Ian & Laura Regina";
+      const nomes = Admin.config?.nomes_curtos || "Ian Leandro & Laura Regina";
       doc.setFont("times", "normal"); doc.setFontSize(18); doc.setTextColor(161, 61, 25);
       doc.text(nomes, 40, 46);
       doc.setFontSize(13); doc.setTextColor(85, 107, 47); doc.text(titulo, 40, 66);
@@ -296,7 +296,7 @@
     aside.innerHTML = `
       <a class="lateral__marca" href="dashboard.html">
         <img src="../assets/images/monograma-claro.webp" alt="">
-        <span><strong>Ian & Laura Regina</strong><small>Painel do casamento</small></span>
+        <span><strong>Ian Leandro & Laura Regina</strong><small>Painel do casamento</small></span>
       </a>
       <nav aria-label="Menu do painel">
         ${MENU.map(([id, href, ic, nome]) =>

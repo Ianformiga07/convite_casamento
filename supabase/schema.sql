@@ -519,7 +519,7 @@ create policy imagens_admin_delete on storage.objects
 insert into public.configuracoes (id, dados) values (1, jsonb_build_object(
   'noivo',               'Ian Leandro',
   'noiva',               'Laura Regina',
-  'nomes_curtos',        'Ian & Laura Regina',
+  'nomes_curtos',        'Ian Leandro & Laura Regina',
   'assinatura',          'Com amor, Ian Leandro e Laura Regina',
   'frase_abertura',      'Com a bênção de Deus e de nossas famílias, temos a alegria de convidar você para celebrar o nosso amor.',
   'data_casamento',      '2027-06-26',

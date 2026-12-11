@@ -1,5 +1,5 @@
 // ============================================================
-//  CONVITE PÚBLICO — Ian & Laura Regina
+//  CONVITE PÚBLICO — Ian Leandro & Laura Regina
 // ============================================================
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
@@ -88,7 +88,7 @@
     const tel = String(estado.config.contato_whatsapp || "").replace(/\D/g, "");
     if (tel.length < 10) return "";
     const numero = tel.length <= 11 ? "55" + tel : tel;
-    const texto = `Olá! Tenho uma dúvida sobre o casamento de ${estado.config.nomes_curtos || "Ian & Laura Regina"}.`;
+    const texto = `Olá! Tenho uma dúvida sobre o casamento de ${estado.config.nomes_curtos || "Ian Leandro & Laura Regina"}.`;
     return `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
   }
 
@@ -107,7 +107,7 @@
 
   function renderConfig(c) {
     U.aplicarCores(c);
-    const nomeNoivoCurto = (c.noivo || "Ian").split(" ")[0];
+    const nomeNoivoCurto = c.noivo || "Ian Leandro";
     preencher(".js-noivo", nomeNoivoCurto);
     preencher(".js-noivo-completo", c.noivo);
     preencher(".js-noiva", c.noiva);
@@ -183,7 +183,7 @@
     if (!ini) return;
     const fim = new Date(ini.getTime() + (Number(c.duracao_horas) || 6) * 3600e3);
     const f = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    const titulo = `Casamento ${c.nomes_curtos || "Ian & Laura Regina"}`;
+    const titulo = `Casamento ${c.nomes_curtos || "Ian Leandro & Laura Regina"}`;
     const local = [c.local_nome, c.local_endereco].filter(Boolean).join(", ");
     const detalhes = `${c.aviso_chegada || ""}\n${location.origin}${location.pathname}`;
 
@@ -194,7 +194,7 @@
     $("#btn-ics").onclick = () => {
       const limpar = s => String(s).replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
       const ics = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Casamento Ian e Laura//PT-BR", "CALSCALE:GREGORIAN",
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Casamento Ian Leandro e Laura Regina//PT-BR", "CALSCALE:GREGORIAN",
         "BEGIN:VEVENT", `UID:casamento-ian-laura-${f(ini)}@convite`, `DTSTAMP:${f(new Date())}`,
         `DTSTART:${f(ini)}`, `DTEND:${f(fim)}`, `SUMMARY:${limpar(titulo)}`,
         `LOCATION:${limpar(local)}`, `DESCRIPTION:${limpar(detalhes)}`,

@@ -1,4 +1,4 @@
-# Casamento Ian & Laura Regina
+# Casamento Ian Leandro & Laura Regina
 
 Convite digital interativo, com lista de presentes, confirmação de presença e painel administrativo.
 **Sábado, 26 de junho de 2027, às 16:30 · Chácara Luar do Lago Eventos · Palmas-TO**
